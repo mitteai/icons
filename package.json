@@ -1,6 +1,6 @@
 {
   "name": "mitte-icons",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "The icon set of Mitte, the cloud computer for creatives. React components, drawn for dense, toolish apps.",
   "license": "MIT",
   "repository": { "type": "git", "url": "git+https://github.com/mitteai/icons.git" },
