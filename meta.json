@@ -1,0 +1,11 @@
+{
+  "fullscreen": { "family": "machine", "words": ["maximize", "expand", "screen"], "replaces": ["Maximize", "MaximizeIcon"] },
+  "fullscreen-exit": { "family": "machine", "words": ["minimize", "shrink", "screen"], "replaces": ["Minimize"] },
+  "sidebar-close": { "family": "machine", "words": ["panel", "navigation", "hide"], "replaces": ["PanelLeftClose"] },
+  "sidebar-open": { "family": "machine", "words": ["panel", "navigation", "show"], "replaces": ["PanelLeft", "PanelLeftOpen"] },
+  "pause": { "family": "transport", "words": ["hold", "stop"], "replaces": ["Pause"] },
+  "play": { "family": "transport", "words": ["start", "run"], "replaces": ["Play"] },
+  "volume": { "family": "transport", "words": ["sound", "audio", "speaker"], "replaces": ["Volume2"] },
+  "volume-low": { "family": "transport", "words": ["sound", "audio", "speaker", "quiet"], "replaces": ["Volume1"] },
+  "volume-mute": { "family": "transport", "words": ["sound", "audio", "speaker", "silent", "off"], "replaces": ["VolumeX"] }
+}

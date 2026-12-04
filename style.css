@@ -1,49 +1,92 @@
+/* Light by default, dark as an option. Black, white, one blue: the blue is
+   spent only on the measuring guides. */
 :root {
-  --ink: #000;
-  --night: #050910;
-  --paper: #fff;
-  --dim: rgba(255, 255, 255, 0.55);
-  --line: rgba(255, 255, 255, 0.1);
-  --grid: rgba(11, 153, 255, 0.35);
-  --guide: rgba(255, 80, 80, 0.7);
-  --mono: "Berkeley Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --page: #ffffff;
+  --ink: #000000;
+  --dim: rgba(0, 0, 0, 0.6);
+  --line: rgba(0, 0, 0, 0.1);
+  --lift: rgba(0, 0, 0, 0.05);
+  --guide: #0b99ff;
+  --mono: "Berkeley Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --sans: Inter, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
 }
+:root[data-theme="dark"] {
+  --page: #050910;
+  --ink: rgba(255, 255, 255, 0.95);
+  --dim: rgba(255, 255, 255, 0.6);
+  --line: rgba(255, 255, 255, 0.1);
+  --lift: rgba(255, 255, 255, 0.07);
+}
+
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--night); color: var(--paper); font: 13px/1.5 var(--mono); }
+html { background: var(--page); }
+body { margin: 0; color: var(--ink); font: 12px/1.5 var(--mono); }
 a { color: inherit; text-decoration: none; }
-header { display: flex; align-items: center; gap: 16px; height: 48px; padding: 0 24px; border-bottom: 1px solid var(--line); }
-header h1 { margin: 0; font-size: 13px; font-weight: 600; }
-header .dim, .dim { color: var(--dim); }
-header .spacer { flex: 1; }
-button, label.toggle { font: inherit; color: var(--paper); background: rgba(255, 255, 255, 0.08); border: 0; padding: 6px 10px; cursor: pointer; }
-button:hover, label.toggle:hover { background: rgba(255, 255, 255, 0.14); }
-label.toggle input { margin-right: 6px; }
-main { padding: 24px; }
+button, input { font: inherit; color: inherit; }
+.dim { color: var(--dim); }
 
-/* List: one tile per icon */
-.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
-.tile { display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 24px 12px 14px; background: var(--night); }
-.tile:hover { background: #0b111b; }
-.tile .name { color: var(--dim); }
+/* The top bar: 40 px, flush cells divided by hairlines */
+.bar { display: flex; align-items: stretch; height: 40px; border-bottom: 1px solid var(--line); position: sticky; top: 0; background: var(--page); z-index: 2; }
+.bar > * { display: flex; align-items: center; padding: 0 12px; border-right: 1px solid var(--line); white-space: nowrap; }
+.bar .brand { gap: 8px; font-weight: 600; }
+.bar .brand svg { width: 18px; height: 18px; display: block; }
+.bar .spacer { flex: 1; padding: 0; }
+.bar .search { padding: 0; }
+.bar .search input { width: 180px; height: 100%; padding: 0 12px; border: 0; outline: 0; background: transparent; }
+.bar .search input::placeholder { color: var(--dim); }
+.bar .search input:focus { background: var(--lift); }
+.bar button { background: transparent; border: 0; border-right: 1px solid var(--line); cursor: pointer; color: var(--dim); }
+.bar button:hover { background: var(--lift); color: var(--ink); }
+.bar button[aria-pressed="true"] { background: var(--ink); color: var(--page); }
+.bar .sizes { padding: 0; border-right: 0; }
+.bar .sizes button { height: 100%; padding: 0 10px; }
+.bar a:hover { background: var(--lift); }
+.bar > :last-child { border-right: 0; }
+.bar .crumb { gap: 8px; }
+@media (max-width: 720px) { .bar .meta, .bar .search, .bar .link { display: none; } }
 
-/* An icon on its debug grid: a cell per unit of the 24 unit box */
-.canvas { position: relative; flex-shrink: 0; color: var(--paper); }
+/* The list: families of square cells */
+.family h2 { margin: 0; padding: 20px 12px 8px; font: 500 11px/1.5 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; border-bottom: 1px solid var(--line); }
+.family h2 span { color: var(--dim); margin-left: 8px; }
+.cells { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); border-left: 1px solid var(--line); }
+.cell { display: flex; flex-direction: column; align-items: center; justify-content: space-between; height: 112px; padding: 0 4px 8px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); outline: 0; }
+.cell:hover, .cell:focus { background: var(--lift); }
+.cell .draw { flex: 1; display: flex; align-items: center; justify-content: center; }
+.cell .name { color: var(--dim); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cell:focus .name { color: var(--ink); }
+.empty { padding: 48px 12px; color: var(--dim); }
+.foot { padding: 32px 12px; color: var(--dim); font-family: var(--sans); }
+
+/* An icon on its debug grid: a hairline per unit, the guides in blue */
+.canvas { position: relative; flex-shrink: 0; }
 .canvas svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .canvas .guides { pointer-events: none; }
-.canvas.plain .guides { display: none; }
+.canvas .guides .unit { stroke: var(--line); }
+.canvas .guides .guide { stroke: var(--guide); }
+.plain .canvas .guides { display: none; }
 
-/* Icon page */
-.detail { display: grid; grid-template-columns: auto minmax(280px, 1fr); gap: 40px; align-items: start; }
-@media (max-width: 900px) { .detail { grid-template-columns: 1fr; } }
-section { margin-bottom: 32px; }
-section h2 { margin: 0 0 12px; font-size: 12px; font-weight: 600; color: var(--dim); text-transform: uppercase; letter-spacing: 0.06em; }
-table { border-collapse: collapse; }
-td { padding: 3px 24px 3px 0; white-space: nowrap; }
-td.ok { color: #58d38c; }
-td.bad { color: #ff6b6b; }
-.sizes { display: flex; align-items: flex-end; gap: 24px; flex-wrap: wrap; }
-.sizes figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 8px; color: var(--dim); }
-.sizes svg { display: block; color: var(--paper); }
-.grounds { display: flex; gap: 1px; flex-wrap: wrap; }
-.grounds div { display: flex; align-items: center; justify-content: center; gap: 14px; padding: 16px 20px; }
-pre { margin: 0; padding: 14px; background: rgba(255, 255, 255, 0.05); overflow-x: auto; white-space: pre-wrap; word-break: break-all; }
+/* The icon page: the drawing left, the facts right */
+.detail { display: grid; grid-template-columns: auto minmax(0, 1fr); }
+.detail .drawing { padding: 24px; border-right: 1px solid var(--line); }
+@media (max-width: 960px) { .detail { grid-template-columns: 1fr; } .detail .drawing { border-right: 0; border-bottom: 1px solid var(--line); } }
+.block { border-bottom: 1px solid var(--line); }
+.block h2 { margin: 0; padding: 12px 12px 6px; font: 500 11px/1.5 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--dim); }
+.block .body { padding: 6px 12px 16px; }
+.rows { width: 100%; border-collapse: collapse; }
+.rows td { padding: 3px 12px; white-space: nowrap; }
+.rows td:first-child { color: var(--dim); width: 220px; }
+.rows tr.bad td { background: var(--ink); color: var(--page); }
+.row { display: flex; align-items: flex-end; gap: 24px; flex-wrap: wrap; }
+.row figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 8px; color: var(--dim); }
+.row svg, .row canvas { display: block; color: var(--ink); }
+.pixels canvas { image-rendering: pixelated; border: 1px solid var(--line); }
+.grounds { display: flex; flex-wrap: wrap; border: 1px solid var(--line); width: fit-content; }
+.grounds div { display: flex; align-items: center; gap: 14px; padding: 14px 18px; }
+.use { display: grid; gap: 1px; }
+.use .line { display: flex; align-items: stretch; background: var(--lift); }
+.use pre { flex: 1; margin: 0; padding: 10px 12px; overflow-x: auto; white-space: pre-wrap; word-break: break-all; font: inherit; }
+.use button { border: 0; border-left: 1px solid var(--page); background: transparent; padding: 0 12px; cursor: pointer; color: var(--dim); }
+.use button:hover { color: var(--ink); background: var(--lift); }
+.pair { display: flex; gap: 24px; align-items: center; }
+.pair a { display: flex; align-items: center; gap: 12px; padding: 8px 12px; border: 1px solid var(--line); }
+.pair a:hover { background: var(--lift); }

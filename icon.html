@@ -7,135 +7,176 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header>
-  <a href="index.html" class="dim">Mitte icons</a>
-  <span class="dim">/</span>
-  <h1 id="name"></h1>
-  <span class="spacer"></span>
-  <a id="prev" class="dim"></a>
-  <a id="next" class="dim"></a>
-  <label class="toggle"><input type="checkbox" id="grid" checked>Grid</label>
-</header>
-<main>
-  <div class="detail">
-    <div id="stage"></div>
-    <div>
-      <section>
-        <h2>Checks</h2>
-        <table id="checks"></table>
-      </section>
-      <section>
-        <h2>Sizes</h2>
-        <div class="sizes" id="sizes"></div>
-      </section>
-      <section>
-        <h2>Grounds</h2>
-        <div class="grounds" id="grounds"></div>
-      </section>
-      <section>
-        <h2>Source <button id="copy">Copy</button></h2>
-        <pre id="source"></pre>
-      </section>
-    </div>
-  </div>
+<main class="detail">
+  <div class="drawing" id="drawing"></div>
+  <div id="facts"></div>
 </main>
 <script src="icons.js"></script>
 <script src="lib.js"></script>
 <script>
-const names = Object.keys(window.MITTE_ICONS)
-const name = new URLSearchParams(location.search).get('name') || names[0]
-const at = names.indexOf(name)
-document.getElementById('name').textContent = name
+const name = new URLSearchParams(location.search).get('name') || NAMES[0]
+const icon = ICONS[name]
+const facts = document.getElementById('facts')
 document.title = `${name} · Mitte icons`
 
-// The icon before and the one after, in the list's order
-link('prev', names[at - 1], '← ')
-link('next', names[at + 1], '', ' →')
+mountBar({ crumb: `${name}.svg`, grid: true })
 
 // The icon on its grid, 20 px a unit
 const stage = canvas(name, 480)
-document.getElementById('stage').append(stage)
+document.getElementById('drawing').append(stage)
 
-drawChecks()
-drawSizes()
-drawGrounds()
+draw()
+document.addEventListener('settings', draw)
+document.addEventListener('keydown', handleKey)
 
-const source = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${BOX} ${BOX}" fill="currentColor">\n${window.MITTE_ICONS[name]}\n</svg>`
-document.getElementById('source').textContent = source
-document.getElementById('copy').addEventListener('click', () => navigator.clipboard.writeText(source))
-document.getElementById('grid').addEventListener('change', (event) => {
-  stage.classList.toggle('plain', !event.target.checked)
-})
-
-function link(id, target, before = '', after = '') {
-  const el = document.getElementById(id)
-  if (!target) return
-  el.href = `icon.html?name=${encodeURIComponent(target)}`
-  el.textContent = before + target + after
+function draw() {
+  facts.textContent = ''
+  if (!icon) return facts.append(block('Not found', el('p', { text: `No icon named ${name}` })))
+  facts.append(block('Checks', checks()), block('Pixel preview', pixels()), block('Sizes', sizes()), block('Grounds', grounds()))
+  if (pairOf(name)) facts.append(block('Its pair', pair()))
+  facts.append(block('Use', use()), block('File', file()))
 }
 
-// Where the drawing sits in its box, and whether that is square, centred
-// and inside the margin
-function drawChecks() {
+function block(title, body) {
+  return el('section', { class: 'block' }, el('h2', { text: title }), el('div', { class: 'body' }, body))
+}
+
+// Where the drawing sits in its box: measured, and a row that fails is inverted
+function checks() {
   const box = inkBox(stage.querySelector('svg:not(.guides)'))
-  if (!box) return
+  const table = el('table', { class: 'rows' })
+  if (!box) return table
   const width = box.x2 - box.x1
   const height = box.y2 - box.y1
   const offX = (box.x1 + box.x2) / 2 - BOX / 2
   const offY = (box.y1 + box.y2) / 2 - BOX / 2
   const margins = [box.x1, box.y1, BOX - box.x2, BOX - box.y2]
   const tightest = Math.min(...margins)
+  const near = (n) => Math.abs(n) < 0.05
+  const quarter = [box.x1, box.y1, box.x2, box.y2].every((n) => near(n * 4 - Math.round(n * 4)))
   const rows = [
-    ['Ink', `${round(width)} × ${round(height)} units`, ''],
-    ['Left, top, right, bottom', margins.map(round).join(', '), ''],
-    ['Square', Math.abs(width - height) < 0.05 ? 'yes' : `no, off by ${round(Math.abs(width - height))}`, Math.abs(width - height) < 0.05 ? 'ok' : 'bad'],
-    ['Centred across', Math.abs(offX) < 0.05 ? 'yes' : `${round(offX)} ${offX > 0 ? 'right' : 'left'}`, Math.abs(offX) < 0.05 ? 'ok' : 'bad'],
-    ['Centred down', Math.abs(offY) < 0.05 ? 'yes' : `${round(offY)} ${offY > 0 ? 'low' : 'high'}`, Math.abs(offY) < 0.05 ? 'ok' : 'bad'],
-    [`Inside the ${MARGIN} unit margin`, tightest >= MARGIN - 0.05 ? 'yes' : `no, ${round(tightest)} at the tightest edge`, tightest >= MARGIN - 0.05 ? 'ok' : 'bad'],
-    ['On quarter units', onGrid(box) ? 'yes' : 'no', onGrid(box) ? 'ok' : 'bad'],
+    ['Ink', `${round(width)} × ${round(height)} units`, true],
+    ['Left, top, right, bottom', margins.map(round).join(', '), true],
+    ['Square', near(width - height) ? 'yes' : `no, off by ${round(Math.abs(width - height))}`, near(width - height)],
+    ['Centred across', near(offX) ? 'yes' : `${round(Math.abs(offX))} ${offX > 0 ? 'right' : 'left'}`, near(offX)],
+    ['Centred down', near(offY) ? 'yes' : `${round(Math.abs(offY))} ${offY > 0 ? 'low' : 'high'}`, near(offY)],
+    [`Inside the ${MARGIN} unit margin`, tightest >= MARGIN - 0.05 ? 'yes' : `no, ${round(tightest)} at the tightest edge`, tightest >= MARGIN - 0.05],
+    ['On quarter units', quarter ? 'yes' : 'no', quarter],
   ]
-  const table = document.getElementById('checks')
-  for (const [label, value, state] of rows) {
+  for (const [label, value, ok] of rows) {
+    const row = table.insertRow()
+    if (!ok) row.className = 'bad'
+    row.insertCell().textContent = label
+    row.insertCell().textContent = value
+  }
+  return table
+}
+
+// The icon as a 1x screen draws it, enlarged with no smoothing: every
+// soft edge shows
+function pixels() {
+  const row = el('div', { class: 'row pixels' })
+  const ink = getComputedStyle(document.documentElement).getPropertyValue('--ink').trim()
+  for (const size of [16, 20, 24]) {
+    const scale = 8
+    const view = el('canvas', { width: size * scale, height: size * scale })
+    const source = `<svg xmlns="${NS}" viewBox="0 0 ${BOX} ${BOX}" width="${size}" height="${size}" fill="${ink}" color="${ink}">${markup(name, size).replaceAll('currentColor', ink)}</svg>`
+    const image = new Image()
+    image.onload = () => {
+      const small = el('canvas', { width: size, height: size })
+      small.getContext('2d').drawImage(image, 0, 0, size, size)
+      const context = view.getContext('2d')
+      context.imageSmoothingEnabled = false
+      context.drawImage(small, 0, 0, size * scale, size * scale)
+    }
+    image.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(source)}`
+    row.append(el('figure', {}, view, el('figcaption', { text: `${size} px` })))
+  }
+  return row
+}
+
+function sizes() {
+  const row = el('div', { class: 'row' })
+  for (const size of [12, 14, 16, 20, 24, 32, 48]) {
+    row.append(el('figure', {}, iconSvg(name, size), el('figcaption', { text: String(size) })))
+  }
+  return row
+}
+
+// The grounds an icon sits on in the product, at rest (70%) and lit (90%)
+function grounds() {
+  const row = el('div', { class: 'grounds' })
+  const all = [
+    ['#ffffff', '#000000'],
+    ['#050910', 'rgba(255,255,255,0.9)'],
+    ['#050910', 'rgba(255,255,255,0.7)'],
+    ['rgb(38, 44, 52)', 'rgba(255,255,255,0.9)'],
+    ['rgb(38, 44, 52)', 'rgba(255,255,255,0.7)'],
+  ]
+  for (const [background, color] of all) {
+    const ground = el('div')
+    ground.style.background = background
+    ground.style.color = color
+    ground.append(iconSvg(name, 16), iconSvg(name, 20), iconSvg(name, 24))
+    row.append(ground)
+  }
+  return row
+}
+
+function pair() {
+  const row = el('div', { class: 'pair' })
+  for (const each of [name, pairOf(name)].sort()) {
+    row.append(el('a', { href: `icon.html?name=${each}` }, iconSvg(each, settings.size), el('span', { text: `${each}.svg` })))
+  }
+  return row
+}
+
+// Three lines to copy: React, Tile, and the source
+function use() {
+  const exported = icon.export
+  const lines = [
+    `import { ${exported} } from 'mitte-icons'\n\n<${exported} size={${settings.size}} />`,
+    `const ${exported}Icon = View(${exported}).size(${settings.size}).fg('rgba(255, 255, 255, 0.75)').element()`,
+    `<svg xmlns="${NS}" viewBox="0 0 ${BOX} ${BOX}" fill="currentColor">\n${icon.svg}\n</svg>`,
+  ]
+  const wrap = el('div', { class: 'use' })
+  for (const text of lines) {
+    const copy = el('button', { text: 'Copy' })
+    copy.addEventListener('click', () => navigator.clipboard.writeText(text))
+    wrap.append(el('div', { class: 'line' }, el('pre', { text }), copy))
+  }
+  return wrap
+}
+
+function file() {
+  const table = el('table', { class: 'rows' })
+  const rows = [
+    ['Name', `${name}.svg`],
+    ['Family', icon.family],
+    ['Size', `${icon.bytes} B`],
+    ['Export', icon.export],
+    ['Replaces (Lucide)', (icon.replaces || []).join(', ') || 'nothing'],
+  ]
+  for (const [label, value] of rows) {
     const row = table.insertRow()
     row.insertCell().textContent = label
-    const cell = row.insertCell()
-    cell.textContent = value
-    cell.className = state
+    row.insertCell().textContent = value
   }
+  const link = el('a', { href: `svg/${name}.svg`, download: `${name}.svg`, text: 'Download' })
+  const row = table.insertRow()
+  row.insertCell().textContent = 'Source'
+  row.insertCell().append(link)
+  return table
 }
 
-// A 1.5 unit line centred on a whole unit ends on a quarter: the grid the
-// set is drawn on
-function onGrid(box) {
-  return [box.x1, box.y1, box.x2, box.y2].every((n) => Math.abs(n * 4 - Math.round(n * 4)) < 0.05)
-}
-
-function drawSizes() {
-  const sizes = document.getElementById('sizes')
-  for (const size of [12, 16, 20, 24, 32, 48, 96]) {
-    const figure = document.createElement('figure')
-    const caption = document.createElement('figcaption')
-    caption.textContent = size
-    figure.append(iconSvg(name, size), caption)
-    sizes.append(figure)
-  }
-}
-
-// The grounds the product draws icons on, at the sizes it uses
-function drawGrounds() {
-  const grounds = [
-    ['#050910', '#fff'],
-    ['rgb(38, 44, 52)', '#fff'],
-    ['rgb(38, 44, 52)', 'rgba(255,255,255,0.6)'],
-    ['#fff', '#000'],
-  ]
-  for (const [background, color] of grounds) {
-    const el = document.createElement('div')
-    el.style.background = background
-    el.style.color = color
-    el.append(iconSvg(name, 16), iconSvg(name, 20), iconSvg(name, 24))
-    document.getElementById('grounds').append(el)
-  }
+// Left and right walk the family; Escape goes back to the list
+function handleKey(event) {
+  if (event.metaKey || event.ctrlKey || event.altKey) return
+  if (event.key === 'Escape') return (location.href = 'index.html')
+  const family = NAMES.filter((each) => ICONS[each].family === icon?.family)
+  const step = { ArrowLeft: -1, ArrowRight: 1 }[event.key]
+  const next = step && family[family.indexOf(name) + step]
+  if (next) location.href = `icon.html?name=${encodeURIComponent(next)}`
 }
 </script>
 </body>
