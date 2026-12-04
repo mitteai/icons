@@ -165,6 +165,20 @@ window.MITTE_ICONS = {
         "RotateCcw"
       ]
     },
+    "scissors": {
+      "svg": "  <rect x=\"4\" y=\"4\" width=\"5.5\" height=\"5.5\" rx=\"1.75\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n  <rect x=\"4\" y=\"14.5\" width=\"5.5\" height=\"5.5\" rx=\"1.75\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n  <path d=\"M9.5 8.75 20 17M9.5 15.25 20 7\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
+      "bytes": 550,
+      "export": "Scissors",
+      "family": "actions",
+      "words": [
+        "cut",
+        "trim",
+        "clip"
+      ],
+      "replaces": [
+        "Scissors"
+      ]
+    },
     "sidebar-close": {
       "svg": "  <rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n  <path d=\"M8 8v8\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
       "bytes": 361,
