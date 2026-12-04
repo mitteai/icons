@@ -1,0 +1,35 @@
+{
+  "name": "mitte-icons",
+  "version": "0.1.0",
+  "description": "The icon set of Mitte, the cloud computer for creatives. React components, drawn for dense, toolish apps.",
+  "license": "MIT",
+  "repository": { "type": "git", "url": "git+https://github.com/mitteai/icons.git" },
+  "homepage": "https://github.com/mitteai/icons",
+  "keywords": ["icons", "react", "svg", "mitte"],
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
+    "./all": { "types": "./dist/all.d.ts", "default": "./dist/all.js" },
+    "./svg/*": "./svg/*",
+    "./meta.json": "./meta.json",
+    "./package.json": "./package.json"
+  },
+  "files": ["dist", "svg", "meta.json"],
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node build.mjs && node --test test/*.test.mjs",
+    "prepublishOnly": "npm test"
+  },
+  "peerDependencies": {
+    "react": ">=16.8.0"
+  },
+  "devDependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "@stitches/react": "^1.2.8"
+  }
+}

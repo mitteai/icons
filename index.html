@@ -7,37 +7,83 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header>
-  <h1>Mitte icons</h1>
-  <span class="dim" id="count"></span>
-  <span class="spacer"></span>
-  <label class="toggle"><input type="checkbox" id="grid" checked>Grid</label>
-</header>
-<main>
-  <div class="tiles" id="tiles"></div>
-</main>
+<main id="list"></main>
+<p class="foot">The icon set of Mitte, the cloud computer for creatives. MIT.</p>
 <script src="icons.js"></script>
 <script src="lib.js"></script>
 <script>
-const tiles = document.getElementById('tiles')
-const names = Object.keys(window.MITTE_ICONS)
-document.getElementById('count').textContent = `${names.length} icons, ${BOX} unit box`
+const list = document.getElementById('list')
+let query = ''
 
-for (const name of names) {
-  const tile = document.createElement('a')
-  tile.className = 'tile'
-  tile.href = `icon.html?name=${encodeURIComponent(name)}`
-  const label = document.createElement('span')
-  label.className = 'name'
-  label.textContent = name
-  tile.append(canvas(name, 96), label)
-  tiles.append(tile)
+mountBar({ onSearch: (text) => { query = text.trim().toLowerCase(); draw() } })
+document.addEventListener('settings', draw)
+document.addEventListener('keydown', handleKey)
+draw()
+
+// Every family, its icons at their real size, or on the grid when it is on
+function draw() {
+  list.textContent = ''
+  let shown = 0
+  for (const group of byFamily()) {
+    const names = group.names.filter(matches)
+    if (!names.length) continue
+    shown += names.length
+    const cells = el('div', { class: 'cells' })
+    for (const name of names) cells.append(cell(name))
+    list.append(
+      el('section', { class: 'family' },
+        el('h2', { html: `${group.family}<span>${names.length}</span>` }),
+        cells
+      )
+    )
+  }
+  if (!shown) list.append(el('p', { class: 'empty', text: `No icon named ${query}` }))
 }
 
-// The grid comes off to judge the icons as they will be seen
-document.getElementById('grid').addEventListener('change', (event) => {
-  for (const el of document.querySelectorAll('.canvas')) el.classList.toggle('plain', !event.target.checked)
-})
+function cell(name) {
+  const drawing = settings.grid ? canvas(name, 72) : iconSvg(name, settings.size)
+  const link = el('a', { class: 'cell', href: `icon.html?name=${encodeURIComponent(name)}` },
+    el('span', { class: 'draw' }, drawing),
+    el('span', { class: 'name', text: `${name}.svg` })
+  )
+  link.dataset.name = name
+  return link
+}
+
+function matches(name) {
+  if (!query) return true
+  const words = [name, ICONS[name].family, ...(ICONS[name].words || [])]
+  return words.some((word) => word.includes(query))
+}
+
+// Arrows walk the cells, c copies the name under the keyboard
+function handleKey(event) {
+  if (event.target instanceof HTMLInputElement || event.metaKey || event.ctrlKey) return
+  const cells = [...document.querySelectorAll('.cell')]
+  const at = cells.indexOf(document.activeElement)
+  if (event.key === 'c' && at >= 0) return navigator.clipboard.writeText(cells[at].dataset.name)
+
+  const steps = { ArrowRight: 1, ArrowLeft: -1 }
+  let next = null
+  if (event.key in steps) next = cells[Math.max(0, at + steps[event.key])] || cells[cells.length - 1]
+  if (event.key === 'ArrowDown' || event.key === 'ArrowUp') next = at < 0 ? cells[0] : above(cells, at, event.key === 'ArrowDown' ? 1 : -1)
+  if (!next) return
+  event.preventDefault()
+  next.focus()
+}
+
+// The cell in the next row nearest the one the keyboard is on
+function above(cells, at, direction) {
+  const from = cells[at].getBoundingClientRect()
+  let best = null
+  for (const candidate of direction > 0 ? cells.slice(at + 1) : cells.slice(0, at).reverse()) {
+    const box = candidate.getBoundingClientRect()
+    if (Math.abs(box.top - from.top) < 4) continue
+    if (best && Math.abs(box.top - best.getBoundingClientRect().top) > 4) break
+    if (!best || Math.abs(box.left - from.left) < Math.abs(best.getBoundingClientRect().left - from.left)) best = candidate
+  }
+  return best
+}
 </script>
 </body>
 </html>
