@@ -92,7 +92,7 @@ function drawChecks() {
     ['Centred across', Math.abs(offX) < 0.05 ? 'yes' : `${round(offX)} ${offX > 0 ? 'right' : 'left'}`, Math.abs(offX) < 0.05 ? 'ok' : 'bad'],
     ['Centred down', Math.abs(offY) < 0.05 ? 'yes' : `${round(offY)} ${offY > 0 ? 'low' : 'high'}`, Math.abs(offY) < 0.05 ? 'ok' : 'bad'],
     [`Inside the ${MARGIN} unit margin`, tightest >= MARGIN - 0.05 ? 'yes' : `no, ${round(tightest)} at the tightest edge`, tightest >= MARGIN - 0.05 ? 'ok' : 'bad'],
-    ['On whole units', onGrid(box) ? 'yes' : 'no', onGrid(box) ? 'ok' : 'bad'],
+    ['On quarter units', onGrid(box) ? 'yes' : 'no', onGrid(box) ? 'ok' : 'bad'],
   ]
   const table = document.getElementById('checks')
   for (const [label, value, state] of rows) {
@@ -104,9 +104,10 @@ function drawChecks() {
   }
 }
 
-// Edges on whole units stay sharp at 24 px
+// A 1.5 unit line centred on a whole unit ends on a quarter: the grid the
+// set is drawn on
 function onGrid(box) {
-  return [box.x1, box.y1, box.x2, box.y2].every((n) => Math.abs(n - Math.round(n)) < 0.05)
+  return [box.x1, box.y1, box.x2, box.y2].every((n) => Math.abs(n * 4 - Math.round(n * 4)) < 0.05)
 }
 
 function drawSizes() {

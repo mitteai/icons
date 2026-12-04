@@ -1,7 +1,7 @@
 // Shared by both pages: draws an icon, and the debug grid under it.
 const BOX = 24
 // The margin an icon keeps inside its box, in units
-const MARGIN = 3
+const MARGIN = 3.25
 const NS = 'http://www.w3.org/2000/svg'
 
 function iconSvg(name, size) {
