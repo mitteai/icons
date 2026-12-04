@@ -1,11 +1,200 @@
 {
-  "fullscreen": { "family": "machine", "words": ["maximize", "expand", "screen"], "replaces": ["Maximize", "MaximizeIcon"] },
-  "fullscreen-exit": { "family": "machine", "words": ["minimize", "shrink", "screen"], "replaces": ["Minimize"] },
-  "sidebar-close": { "family": "machine", "words": ["panel", "navigation", "hide"], "replaces": ["PanelLeftClose"] },
-  "sidebar-open": { "family": "machine", "words": ["panel", "navigation", "show"], "replaces": ["PanelLeft", "PanelLeftOpen"] },
-  "pause": { "family": "transport", "words": ["hold", "stop"], "replaces": ["Pause"] },
-  "play": { "family": "transport", "words": ["start", "run"], "replaces": ["Play"] },
-  "volume": { "family": "transport", "words": ["sound", "audio", "speaker"], "replaces": ["Volume2"] },
-  "volume-low": { "family": "transport", "words": ["sound", "audio", "speaker", "quiet"], "replaces": ["Volume1"] },
-  "volume-mute": { "family": "transport", "words": ["sound", "audio", "speaker", "silent", "off"], "replaces": ["VolumeX"] }
+  "copy": {
+    "family": "actions",
+    "words": [
+      "duplicate",
+      "clipboard"
+    ],
+    "replaces": [
+      "Copy"
+    ]
+  },
+  "download": {
+    "family": "actions",
+    "words": [
+      "save",
+      "export"
+    ],
+    "replaces": [
+      "Download"
+    ]
+  },
+  "favorite": {
+    "family": "files",
+    "words": [
+      "heart",
+      "like",
+      "love"
+    ],
+    "replaces": [
+      "Heart"
+    ]
+  },
+  "favorite-on": {
+    "family": "files",
+    "words": [
+      "heart",
+      "like",
+      "love",
+      "filled"
+    ]
+  },
+  "fullscreen": {
+    "family": "machine",
+    "words": [
+      "maximize",
+      "expand",
+      "screen"
+    ],
+    "replaces": [
+      "Maximize",
+      "MaximizeIcon"
+    ]
+  },
+  "fullscreen-exit": {
+    "family": "machine",
+    "words": [
+      "minimize",
+      "shrink",
+      "screen"
+    ],
+    "replaces": [
+      "Minimize"
+    ]
+  },
+  "home": {
+    "family": "files",
+    "words": [
+      "house",
+      "start"
+    ],
+    "replaces": [
+      "House",
+      "HouseIcon"
+    ]
+  },
+  "link": {
+    "family": "actions",
+    "words": [
+      "url",
+      "share",
+      "chain"
+    ],
+    "replaces": [
+      "Link",
+      "Link2"
+    ]
+  },
+  "pause": {
+    "family": "transport",
+    "words": [
+      "hold",
+      "stop"
+    ],
+    "replaces": [
+      "Pause"
+    ]
+  },
+  "play": {
+    "family": "transport",
+    "words": [
+      "start",
+      "run"
+    ],
+    "replaces": [
+      "Play"
+    ]
+  },
+  "redo": {
+    "family": "actions",
+    "words": [
+      "forward",
+      "history"
+    ],
+    "replaces": [
+      "Redo2",
+      "Redo"
+    ]
+  },
+  "revert": {
+    "family": "actions",
+    "words": [
+      "reset",
+      "restore",
+      "rotate"
+    ],
+    "replaces": [
+      "RotateCcw"
+    ]
+  },
+  "sidebar-close": {
+    "family": "machine",
+    "words": [
+      "panel",
+      "navigation",
+      "hide"
+    ],
+    "replaces": [
+      "PanelLeftClose"
+    ]
+  },
+  "sidebar-open": {
+    "family": "machine",
+    "words": [
+      "panel",
+      "navigation",
+      "show"
+    ],
+    "replaces": [
+      "PanelLeft",
+      "PanelLeftOpen"
+    ]
+  },
+  "undo": {
+    "family": "actions",
+    "words": [
+      "back",
+      "history"
+    ],
+    "replaces": [
+      "Undo2",
+      "Undo"
+    ]
+  },
+  "volume": {
+    "family": "transport",
+    "words": [
+      "sound",
+      "audio",
+      "speaker"
+    ],
+    "replaces": [
+      "Volume2"
+    ]
+  },
+  "volume-low": {
+    "family": "transport",
+    "words": [
+      "sound",
+      "audio",
+      "speaker",
+      "quiet"
+    ],
+    "replaces": [
+      "Volume1"
+    ]
+  },
+  "volume-mute": {
+    "family": "transport",
+    "words": [
+      "sound",
+      "audio",
+      "speaker",
+      "silent",
+      "off"
+    ],
+    "replaces": [
+      "VolumeX"
+    ]
+  }
 }

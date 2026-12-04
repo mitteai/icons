@@ -1,6 +1,58 @@
 window.MITTE_ICONS = {
   "version": "0.1.0",
   "icons": {
+    "copy": {
+      "svg": "  <rect x=\"8\" y=\"8\" width=\"12\" height=\"12\" rx=\"1.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n  <path d=\"M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
+      "bytes": 435,
+      "export": "Copy",
+      "family": "actions",
+      "words": [
+        "duplicate",
+        "clipboard"
+      ],
+      "replaces": [
+        "Copy"
+      ]
+    },
+    "download": {
+      "svg": "  <path d=\"M12 4v10.5M7.5 10 12 14.5 16.5 10M4 15v2a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
+      "bytes": 277,
+      "export": "Download",
+      "family": "actions",
+      "words": [
+        "save",
+        "export"
+      ],
+      "replaces": [
+        "Download"
+      ]
+    },
+    "favorite-on": {
+      "svg": "  <path d=\"M12 19.25 5.3 12.5a4.6 4.6 0 0 1 6.5-6.5l.2.2.2-.2a4.6 4.6 0 0 1 6.5 6.5z\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
+      "bytes": 264,
+      "export": "FavoriteOn",
+      "family": "files",
+      "words": [
+        "heart",
+        "like",
+        "love",
+        "filled"
+      ]
+    },
+    "favorite": {
+      "svg": "  <path d=\"M12 19.25 5.3 12.5a4.6 4.6 0 0 1 6.5-6.5l.2.2.2-.2a4.6 4.6 0 0 1 6.5 6.5z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
+      "bytes": 276,
+      "export": "Favorite",
+      "family": "files",
+      "words": [
+        "heart",
+        "like",
+        "love"
+      ],
+      "replaces": [
+        "Heart"
+      ]
+    },
     "fullscreen-exit": {
       "svg": "  <path d=\"M9 4v2a3 3 0 0 1-3 3H4M20 9h-2a3 3 0 0 1-3-3V4M15 20v-2a3 3 0 0 1 3-3h2M4 15h2a3 3 0 0 1 3 3v2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
       "bytes": 297,
@@ -30,6 +82,35 @@ window.MITTE_ICONS = {
         "MaximizeIcon"
       ]
     },
+    "home": {
+      "svg": "  <path d=\"M4 10.5 12 4l8 6.5V17a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n  <path d=\"M12 20v-5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
+      "bytes": 379,
+      "export": "Home",
+      "family": "files",
+      "words": [
+        "house",
+        "start"
+      ],
+      "replaces": [
+        "House",
+        "HouseIcon"
+      ]
+    },
+    "link": {
+      "svg": "  <path d=\"M10.5 13.5a4 4 0 0 0 5.66 0l2.67-2.67a4 4 0 0 0-5.66-5.66L12 6.34M13.5 10.5a4 4 0 0 0-5.66 0l-2.67 2.67a4 4 0 0 0 5.66 5.66L12 17.66\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
+      "bytes": 335,
+      "export": "Link",
+      "family": "actions",
+      "words": [
+        "url",
+        "share",
+        "chain"
+      ],
+      "replaces": [
+        "Link",
+        "Link2"
+      ]
+    },
     "pause": {
       "svg": "  <rect x=\"6.5\" y=\"4.75\" width=\"3.5\" height=\"14.5\" rx=\"0.75\"/>\n  <rect x=\"14\" y=\"4.75\" width=\"3.5\" height=\"14.5\" rx=\"0.75\"/>",
       "bytes": 213,
@@ -54,6 +135,34 @@ window.MITTE_ICONS = {
       ],
       "replaces": [
         "Play"
+      ]
+    },
+    "redo": {
+      "svg": "  <path d=\"M15 14l5-5-5-5M20 9H9.5a5.5 5.5 0 0 0 0 11H13\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
+      "bytes": 248,
+      "export": "Redo",
+      "family": "actions",
+      "words": [
+        "forward",
+        "history"
+      ],
+      "replaces": [
+        "Redo2",
+        "Redo"
+      ]
+    },
+    "revert": {
+      "svg": "  <path d=\"M4 4v5h5M4.58 9A8 8 0 1 1 4 12\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
+      "bytes": 233,
+      "export": "Revert",
+      "family": "actions",
+      "words": [
+        "reset",
+        "restore",
+        "rotate"
+      ],
+      "replaces": [
+        "RotateCcw"
       ]
     },
     "sidebar-close": {
@@ -83,6 +192,20 @@ window.MITTE_ICONS = {
       "replaces": [
         "PanelLeft",
         "PanelLeftOpen"
+      ]
+    },
+    "undo": {
+      "svg": "  <path d=\"M9 14 4 9l5-5M4 9h10.5a5.5 5.5 0 0 1 0 11H11\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
+      "bytes": 247,
+      "export": "Undo",
+      "family": "actions",
+      "words": [
+        "back",
+        "history"
+      ],
+      "replaces": [
+        "Undo2",
+        "Undo"
       ]
     },
     "volume-low": {
