@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitte icons</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a href="index.html" class="dim">Mitte icons</a>
+  <span class="dim">/</span>
+  <h1 id="name"></h1>
+  <span class="spacer"></span>
+  <a id="prev" class="dim"></a>
+  <a id="next" class="dim"></a>
+  <label class="toggle"><input type="checkbox" id="grid" checked>Grid</label>
+</header>
+<main>
+  <div class="detail">
+    <div id="stage"></div>
+    <div>
+      <section>
+        <h2>Checks</h2>
+        <table id="checks"></table>
+      </section>
+      <section>
+        <h2>Sizes</h2>
+        <div class="sizes" id="sizes"></div>
+      </section>
+      <section>
+        <h2>Grounds</h2>
+        <div class="grounds" id="grounds"></div>
+      </section>
+      <section>
+        <h2>Source <button id="copy">Copy</button></h2>
+        <pre id="source"></pre>
+      </section>
+    </div>
+  </div>
+</main>
+<script src="icons.js"></script>
+<script src="lib.js"></script>
+<script>
+const names = Object.keys(window.MITTE_ICONS)
+const name = new URLSearchParams(location.search).get('name') || names[0]
+const at = names.indexOf(name)
+document.getElementById('name').textContent = name
+document.title = `${name} · Mitte icons`
+
+// The icon before and the one after, in the list's order
+link('prev', names[at - 1], '← ')
+link('next', names[at + 1], '', ' →')
+
+// The icon on its grid, 20 px a unit
+const stage = canvas(name, 480)
+document.getElementById('stage').append(stage)
+
+drawChecks()
+drawSizes()
+drawGrounds()
+
+const source = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${BOX} ${BOX}" fill="currentColor">\n${window.MITTE_ICONS[name]}\n</svg>`
+document.getElementById('source').textContent = source
+document.getElementById('copy').addEventListener('click', () => navigator.clipboard.writeText(source))
+document.getElementById('grid').addEventListener('change', (event) => {
+  stage.classList.toggle('plain', !event.target.checked)
+})
+
+function link(id, target, before = '', after = '') {
+  const el = document.getElementById(id)
+  if (!target) return
+  el.href = `icon.html?name=${encodeURIComponent(target)}`
+  el.textContent = before + target + after
+}
+
+// Where the drawing sits in its box, and whether that is square, centred
+// and inside the margin
+function drawChecks() {
+  const box = inkBox(stage.querySelector('svg:not(.guides)'))
+  if (!box) return
+  const width = box.x2 - box.x1
+  const height = box.y2 - box.y1
+  const offX = (box.x1 + box.x2) / 2 - BOX / 2
+  const offY = (box.y1 + box.y2) / 2 - BOX / 2
+  const margins = [box.x1, box.y1, BOX - box.x2, BOX - box.y2]
+  const tightest = Math.min(...margins)
+  const rows = [
+    ['Ink', `${round(width)} × ${round(height)} units`, ''],
+    ['Left, top, right, bottom', margins.map(round).join(', '), ''],
+    ['Square', Math.abs(width - height) < 0.05 ? 'yes' : `no, off by ${round(Math.abs(width - height))}`, Math.abs(width - height) < 0.05 ? 'ok' : 'bad'],
+    ['Centred across', Math.abs(offX) < 0.05 ? 'yes' : `${round(offX)} ${offX > 0 ? 'right' : 'left'}`, Math.abs(offX) < 0.05 ? 'ok' : 'bad'],
+    ['Centred down', Math.abs(offY) < 0.05 ? 'yes' : `${round(offY)} ${offY > 0 ? 'low' : 'high'}`, Math.abs(offY) < 0.05 ? 'ok' : 'bad'],
+    [`Inside the ${MARGIN} unit margin`, tightest >= MARGIN - 0.05 ? 'yes' : `no, ${round(tightest)} at the tightest edge`, tightest >= MARGIN - 0.05 ? 'ok' : 'bad'],
+    ['On whole units', onGrid(box) ? 'yes' : 'no', onGrid(box) ? 'ok' : 'bad'],
+  ]
+  const table = document.getElementById('checks')
+  for (const [label, value, state] of rows) {
+    const row = table.insertRow()
+    row.insertCell().textContent = label
+    const cell = row.insertCell()
+    cell.textContent = value
+    cell.className = state
+  }
+}
+
+// Edges on whole units stay sharp at 24 px
+function onGrid(box) {
+  return [box.x1, box.y1, box.x2, box.y2].every((n) => Math.abs(n - Math.round(n)) < 0.05)
+}
+
+function drawSizes() {
+  const sizes = document.getElementById('sizes')
+  for (const size of [12, 16, 20, 24, 32, 48, 96]) {
+    const figure = document.createElement('figure')
+    const caption = document.createElement('figcaption')
+    caption.textContent = size
+    figure.append(iconSvg(name, size), caption)
+    sizes.append(figure)
+  }
+}
+
+// The grounds the product draws icons on, at the sizes it uses
+function drawGrounds() {
+  const grounds = [
+    ['#050910', '#fff'],
+    ['rgb(38, 44, 52)', '#fff'],
+    ['rgb(38, 44, 52)', 'rgba(255,255,255,0.6)'],
+    ['#fff', '#000'],
+  ]
+  for (const [background, color] of grounds) {
+    const el = document.createElement('div')
+    el.style.background = background
+    el.style.color = color
+    el.append(iconSvg(name, 16), iconSvg(name, 20), iconSvg(name, 24))
+    document.getElementById('grounds').append(el)
+  }
+}
+</script>
+</body>
+</html>

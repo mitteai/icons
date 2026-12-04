@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitte icons</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Mitte icons</h1>
+  <span class="dim" id="count"></span>
+  <span class="spacer"></span>
+  <label class="toggle"><input type="checkbox" id="grid" checked>Grid</label>
+</header>
+<main>
+  <div class="tiles" id="tiles"></div>
+</main>
+<script src="icons.js"></script>
+<script src="lib.js"></script>
+<script>
+const tiles = document.getElementById('tiles')
+const names = Object.keys(window.MITTE_ICONS)
+document.getElementById('count').textContent = `${names.length} icons, ${BOX} unit box`
+
+for (const name of names) {
+  const tile = document.createElement('a')
+  tile.className = 'tile'
+  tile.href = `icon.html?name=${encodeURIComponent(name)}`
+  const label = document.createElement('span')
+  label.className = 'name'
+  label.textContent = name
+  tile.append(canvas(name, 96), label)
+  tiles.append(tile)
+}
+
+// The grid comes off to judge the icons as they will be seen
+document.getElementById('grid').addEventListener('change', (event) => {
+  for (const el of document.querySelectorAll('.canvas')) el.classList.toggle('plain', !event.target.checked)
+})
+</script>
+</body>
+</html>
