@@ -138,8 +138,8 @@ window.MITTE_ICONS = {
       ]
     },
     "redo": {
-      "svg": "  <path d=\"M20 8.5 15 4v9z\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n  <path d=\"M15 8.5h-3.5A7.5 7.5 0 0 0 4 16v4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
-      "bytes": 354,
+      "svg": "  <path d=\"M16 4.5 20 8.5l-4 4M20 8.5h-9.5a6.5 6.5 0 0 0-6.5 6.5v4.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
+      "bytes": 260,
       "export": "Redo",
       "family": "actions",
       "words": [
@@ -209,8 +209,8 @@ window.MITTE_ICONS = {
       ]
     },
     "undo": {
-      "svg": "  <path d=\"M4 8.5 9 4v9z\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n  <path d=\"M9 8.5h3.5a7.5 7.5 0 0 1 7.5 7.5v4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
-      "bytes": 353,
+      "svg": "  <path d=\"M8 4.5 4 8.5l4 4M4 8.5h9.5a6.5 6.5 0 0 1 6.5 6.5v4.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
+      "bytes": 255,
       "export": "Undo",
       "family": "actions",
       "words": [
