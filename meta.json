@@ -196,5 +196,16 @@
     "replaces": [
       "VolumeX"
     ]
+  },
+  "scissors": {
+    "family": "actions",
+    "words": [
+      "cut",
+      "trim",
+      "clip"
+    ],
+    "replaces": [
+      "Scissors"
+    ]
   }
 }
