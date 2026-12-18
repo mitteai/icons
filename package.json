@@ -22,6 +22,7 @@
   "scripts": {
     "build": "node build.mjs",
     "test": "node build.mjs && node --test test/*.test.mjs",
+    "prepare": "node build.mjs",
     "prepublishOnly": "npm test"
   },
   "peerDependencies": {
