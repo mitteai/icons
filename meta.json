@@ -207,5 +207,19 @@
     "replaces": [
       "Scissors"
     ]
+  },
+  "canvas": {
+    "family": "machine",
+    "words": [
+      "board",
+      "stage",
+      "tiles",
+      "moodboard",
+      "surface",
+      "view"
+    ],
+    "replaces": [
+      "Frame"
+    ]
   }
 }
