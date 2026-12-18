@@ -1,6 +1,23 @@
 window.MITTE_ICONS = {
-  "version": "0.1.1",
+  "version": "0.1.2",
   "icons": {
+    "canvas": {
+      "svg": "  <rect x=\"4\" y=\"4\" width=\"7\" height=\"6\" rx=\"1.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n  <rect x=\"14\" y=\"4\" width=\"6\" height=\"7\" rx=\"1.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n  <rect x=\"7\" y=\"14\" width=\"10\" height=\"6\" rx=\"1.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
+      "bytes": 547,
+      "export": "Canvas",
+      "family": "machine",
+      "words": [
+        "board",
+        "stage",
+        "tiles",
+        "moodboard",
+        "surface",
+        "view"
+      ],
+      "replaces": [
+        "Frame"
+      ]
+    },
     "copy": {
       "svg": "  <rect x=\"8\" y=\"8\" width=\"12\" height=\"12\" rx=\"1.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n  <path d=\"M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
       "bytes": 435,
