@@ -8,6 +8,12 @@ One weight, one color, one frame. React components with no dependency.
 npm install mitte-icons
 ```
 
+Or straight from this repository, at a commit, with no registry in between (the package builds itself on install):
+
+```sh
+npm install github:mitteai/icons#<commit>
+```
+
 ```tsx
 import { Play, SidebarOpen } from 'mitte-icons'
 
